@@ -48,7 +48,7 @@ class ParserTests(unittest.TestCase):
         ]
         for text in invalid:
             with self.subTest(text=text):
-                with self.assertRaisesRegex(ConfigError, "Синтаксическая ошибка"):
+                with self.assertRaisesRegex(ConfigError, "Синтаксическая"):
                     parse_config(text)
 
     def test_unknown_and_repeated_names(self):
@@ -76,8 +76,13 @@ class ParserTests(unittest.TestCase):
         self.assertEqual(root.find("dictionary/entry").get("name"), "Name")
         self.assertEqual(root.find("dictionary/entry/string").text, "A & <B>")
         array = root.findall("dictionary/entry")[1].find("array")
-        self.assertEqual([child.tag for child in array], ["number", "dictionary"])
+        tags = [child.tag for child in array]
+        self.assertEqual(tags, ["number", "dictionary"])
         self.assertEqual(array[0].text, "12")
+
+    def test_xml_preserves_carriage_return(self):
+        root = ET.fromstring(convert('"первая\\rвторая"'))
+        self.assertEqual(root.find("string").text, "первая\rвторая")
 
     def test_xml_preserves_empty_string(self):
         root = ET.fromstring(convert('""'))

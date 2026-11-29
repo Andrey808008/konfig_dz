@@ -126,4 +126,5 @@ def convert(text):
     root = ET.Element("config")
     root.append(value_to_xml(parse_config(text)))
     ET.indent(root, space="  ")
-    return ET.tostring(root, encoding="unicode", xml_declaration=True)
+    xml = ET.tostring(root, encoding="unicode", xml_declaration=True)
+    return xml.replace("\r", "&#13;")
