@@ -1,13 +1,9 @@
 """Тесты синтаксиса, вычисления констант и XML."""
 
-import sys
 import unittest
-from pathlib import Path
 from xml.etree import ElementTree as ET
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-
-from converter import ConfigError, convert, parse_config
+from src.converter import ConfigError, convert, parse_config
 
 
 class ParserTests(unittest.TestCase):
