@@ -1,0 +1,17 @@
+start: declaration* value
+
+declaration: "global" NAME "=" value
+?value: NUMBER                -> number
+      | ESCAPED_STRING        -> string
+      | "(list" value* ")"   -> array
+      | "{" entry* "}"       -> dictionary
+      | ".[" NAME "]."       -> reference
+entry: NAME ":" value ";"
+
+NAME: /[_A-Z][_a-zA-Z0-9]*/
+NUMBER: /\d+/
+COMMENT: /=begin(?s:.*?)=cut/
+%import common.ESCAPED_STRING
+%import common.WS
+%ignore WS
+%ignore COMMENT
